@@ -19,5 +19,6 @@ $response = $client->request('GET', 'https://api.themoviedb.org/3/discover/movie
 ]);
 
 echo $response->getBody();
+?>
 </body>
 </html>
