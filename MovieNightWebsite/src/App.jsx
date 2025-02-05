@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
-import Navbar from './landingPage/navbar'
+import Navbar from './Nav and Side bars/navbar'
+import Sidebar from './Nav and Side bars/Sidebar'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -8,6 +9,8 @@ function App() {
   return (
     <>
       <Navbar/>
+      <Sidebar/>
+
       <h1>MovieNight?</h1>
       <div className="card">
         <button onClick={() => setCount((count) => count + 1)}>
