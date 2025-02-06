@@ -54,7 +54,7 @@ def get_movies (ans1, ans2, ans3, ans4, ans5):
     elif ans3 == "2+":
         filters["with_runtime.gte"] = 120
 
-    # filters["include_adult"] = ans4
+    filters["include_adult"] = ans4
 
     # #default for testing purposes
     # filters["watch_region"] = "GB"
