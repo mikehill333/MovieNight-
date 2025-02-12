@@ -1,4 +1,4 @@
-import requests
+import requests, json
 
 
 #genre to genre id conversion
@@ -24,15 +24,15 @@ genres = {
         'Western': 37
 }
 
-def get_movies (ans1, ans2, ans3, ans4, ans5):
+def get_movies (answer_dict):
     '''
     Returns a list of movies based on parameters
     PARAMETERS:
-    ans1 = string:Genre name
-    ans2 = string:Cast name
-    ans3 = string:Hour range for runtime
-    ans4 = boolean:Adult films included?
-    ans5 =  array of strings:Watch providers
+    answer_dict - a dictionary of answers
+    POSSIBLE KEYS:
+    "genre",
+    "runtime",
+    "adult"
     RETURN:
     json object of movies
     '''
@@ -41,25 +41,26 @@ def get_movies (ans1, ans2, ans3, ans4, ans5):
         "page": 1,
         "language": "en-US"
     }
-    #assigns ans1 and ans2 to the filter dictionary
-    filters["with_genres"] = genres[ans1]
-    # filters["with_cast"] = ans2
+    
 
-    #converts runtime range to lte and gte paramters
-    if ans3 == "0-1":
-        filters["with_runtime.lte"] = 60
-    elif ans3 == "1-2":
-        filters["with_runtime.gte"] = 60
-        filters["with_runtime.lte"] = 120
-    elif ans3 == "2+":
-        filters["with_runtime.gte"] = 120
 
-    filters["include_adult"] = ans4
+    #checks to see if a key exists in dictionary, then assigns the value to the filter dictionary
+    if "genre" in answer_dict.keys():
+        #gets the genre key from the answer dict then uses genres dict to get the genre ID
+        filters["with_genres"] = genres[answer_dict["genre"]]
 
-    # #default for testing purposes
-    # filters["watch_region"] = "GB"
-    # #uses | for 'OR'
-    # filters["with_watch_providers"] = "|".join(ans5)
+    if "runtime" in answer_dict.keys():
+        #converts runtime range to lte and gte paramters
+        if answer_dict["runtime"] == "0-1":
+            filters["with_runtime.lte"] = 60
+        elif answer_dict["runtime"] == "1-2":
+            filters["with_runtime.gte"] = 60
+            filters["with_runtime.lte"] = 120
+        elif answer_dict["runtime"] == "2+":
+            filters["with_runtime.gte"] = 120
+
+    if "adult" in answer_dict.keys(): 
+        filters["include_adult"] = answer_dict["adult"]
 
 
     url = "https://api.themoviedb.org/3/discover/movie?"
@@ -79,7 +80,30 @@ def get_movies (ans1, ans2, ans3, ans4, ans5):
 
     response = requests.get(url, headers=headers)
 
+
+    response_dict = json.loads(response.text)
+
+
+    #list of keys that need returning
+    keys_to_keep = ("backdrop_path", "id", "title", "overview", "poster_path")
+
+
+
+    #loops through each movie dictionary
+    for response_item in response_dict["results"]:
+        #creates a list of the keys to avoid errors with iterating over a changing dictionary
+        for key in list(response_item.keys()):
+            if key not in keys_to_keep: 
+                response_item.pop(key, None)
+
+
+
+    print("")
+    print("")
+    print(response_dict["results"])
+    print("")
+    print("")
     print(response.text)
 
 
-get_movies("Comedy", "Adam Sandler", "1-2", True, ["Netflix", "Disney Plus"])
+get_movies({"genre":"Drama", "adult":"False", "runtime": "0-1"})
