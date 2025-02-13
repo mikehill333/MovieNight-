@@ -63,49 +63,65 @@ def get_movies (answer_dict):
         filters["include_adult"] = answer_dict["adult"]
 
 
-    url = "https://api.themoviedb.org/3/discover/movie?"
+    urlType = "discover/movie?"
 
-
-    for index, (key, value) in enumerate(filters.items()):
-        if index != 0:
-            url += "&"
-        url += f"{key}={value}"
-
-    headers = {
-    "accept": "application/json",
-    "Authorization": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIxMmRjYzVkZTgzODM5YmNiODM4OWM3ZThmNTQ3ZmM1YyIsIm5iZiI6MTczMzAwNzIwOC40MzYsInN1YiI6IjY3NGI5NzY4NmE2MGEwYjUyMzJiNjljYSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.afqkDA_9cZeYIAKN03Dj06odHt3VRIF2wARjDOgmB9s"
-    }
-
-    print(url)
-
-    response = requests.get(url, headers=headers)
-
-
-    response_dict = json.loads(response.text)
-
+    response_dict = apiCall(urlType, filters)
 
     #list of keys that need returning
     keys_to_keep = ("backdrop_path", "id", "title", "overview", "poster_path")
-
-
 
     #this results in less memory usage as a duplicate dictionary is not created
     #this also allows the responses to include more or less keys over time, as long as the keys to keep remain constant
     #loops through each movie dictionary
     for response_item in response_dict["results"]:
-        #creates a list of the keys to avoid errors with iterating over a changing dictionary
-        for key in list(response_item.keys()):
-            if key not in keys_to_keep: 
-                response_item.pop(key, None)
-
-
+        filterResponse(response_item, keys_to_keep)
 
     print("")
     print("")
     print(response_dict["results"])
     print("")
     print("")
-    print(response.text)
 
+def apiCall(urlType, filters):
+    '''
+    Makes a GET request to TMDb API with the specified filters
+
+    Arguments passed to the function:
+        urlType: The type of the API to be called
+        filters: A dictionary of query parameters to filter the API request
+
+    Returns:
+        dict: The JSON response from the API as a dictionary, which contains the requested data
+
+    '''
+    url = "https://api.themoviedb.org/3/"
+    url += urlType
+    for index, (key, value) in enumerate(filters.items()):
+        if index != 0:
+            url += "&"
+        url += f"{key}={value}"
+    headers = {
+    "accept": "application/json",
+    "Authorization": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIxMmRjYzVkZTgzODM5YmNiODM4OWM3ZThmNTQ3ZmM1YyIsIm5iZiI6MTczMzAwNzIwOC40MzYsInN1YiI6IjY3NGI5NzY4NmE2MGEwYjUyMzJiNjljYSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.afqkDA_9cZeYIAKN03Dj06odHt3VRIF2wARjDOgmB9s"
+    }
+    response = requests.get(url, headers=headers)
+    response_dict = json.loads(response.text)
+    return response_dict
+
+def filterResponse(response_item, keys_to_keep):
+    '''
+    Filters response_item by removing all keys that are not in keys_to_keep
+
+    Arguments passed to the function:
+        response_item: The dictionary from which unwanted keys are removed
+        keys_to_keep: A list of keys that should be retained in the dictionary
+
+    Returns:
+        dict: The updated dictionary with only the keys present in the keys_to_keep list
+    '''
+    #creates a list of the keys to avoid errors with iterating over a changing dictionary
+    for key in list(response_item.keys()):
+        if key not in keys_to_keep: 
+            response_item.pop(key, None)
 
 get_movies({"genre":"Drama", "adult":"False", "runtime": "0-1"})
