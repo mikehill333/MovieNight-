@@ -76,11 +76,7 @@ def get_movies (answer_dict):
     for response_item in response_dict["results"]:
         filterResponse(response_item, keys_to_keep)
 
-    print("")
-    print("")
-    print(response_dict["results"])
-    print("")
-    print("")
+    return response_dict["results"]
 
 def apiCall(urlType, filters):
     '''
@@ -124,11 +120,34 @@ def filterResponse(response_item, keys_to_keep):
         if key not in keys_to_keep: 
             response_item.pop(key, None)
 
+def mergeKeyArraysToArrayWithFilter(dictionary, keys_to_merge, merge_key, keys_to_keep):
+    dictionary[merge_key] = []
+    for key in keys_to_merge:
+        if key in dictionary.keys():
+            for item in dictionary[key]:
+                filterResponse(item, keys_to_keep)
+                dictionary[merge_key].append(item)
+            dictionary.pop(key, None)
+
 def getWatchProviderByID(id):
     urlType = f"movie/{id}/watch/providers"
     response = apiCall(urlType, {})
-    print(response)
+    keys_to_keep = {"logo_path", "provider_name"}
+    keys_to_merge = {"flatrate", "rent", "buy"}
+    for country_dict in response["results"].values():
+        mergeKeyArraysToArrayWithFilter(country_dict, keys_to_merge, "providers", keys_to_keep)
+    return response["results"]
 
 
-get_movies({"genre":"Drama", "adult":"False", "runtime": "0-1"})
-getWatchProviderByID(1241982)
+def getCreditsByID(id):
+    urlType = f"movie/{id}/credits"
+    response = apiCall(urlType, {})
+    keys_to_keep = {"id", "name", "character"}
+    for cast_member in response["cast"]:
+        filterResponse(cast_member, keys_to_keep)
+    return response["cast"]
+
+
+print(get_movies({"genre":"Drama", "adult":"False", "runtime": "0-1"}))
+print(getWatchProviderByID(1241982))
+print(getCreditsByID(1241982))
