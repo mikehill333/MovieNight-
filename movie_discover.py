@@ -89,6 +89,8 @@ def get_movies (answer_dict):
 
 
 
+    #this results in less memory usage as a duplicate dictionary is not created
+    #this also allows the responses to include more or less keys over time, as long as the keys to keep remain constant
     #loops through each movie dictionary
     for response_item in response_dict["results"]:
         #creates a list of the keys to avoid errors with iterating over a changing dictionary
