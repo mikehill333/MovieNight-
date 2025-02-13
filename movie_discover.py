@@ -124,4 +124,11 @@ def filterResponse(response_item, keys_to_keep):
         if key not in keys_to_keep: 
             response_item.pop(key, None)
 
+def getWatchProviderByID(id):
+    urlType = f"movie/{id}/watch/providers"
+    response = apiCall(urlType, {})
+    print(response)
+
+
 get_movies({"genre":"Drama", "adult":"False", "runtime": "0-1"})
+getWatchProviderByID(1241982)
