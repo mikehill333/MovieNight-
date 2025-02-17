@@ -4,6 +4,7 @@ import FAQ from './FAQ/FAQ'
 import Quiz from './Questions/Quiz'
 import LandingPage from './LandingPage/LandingPage'
 import Swipe from './Swipe/swipe'
+import Match from './Swipe/Match'
 import { BrowserRouter as Router, Routes, Route, Link, BrowserRouter} from 'react-router-dom'
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
         <Route path="/FAQ" element= {<FAQ/>}></Route>
         <Route path="/Quiz" element= {<Quiz/>}></Route>
         <Route path="/Swipe" element= {<Swipe/>}></Route>
+        <Route path="/Match" element= {<Match/>}></Route>
 
       </Routes>
       

@@ -1,8 +1,8 @@
 import React from 'react'
 
-const Information = () => {
+const Information = ({movie}) => {
   return (
-    <div>Information</div>
+    <h1>Enjoy {movie.name}!</h1>
   )
 }
 

@@ -3,7 +3,8 @@ import Sidebar from '../Nav and Side bars/Sidebar'
 import TinderCard from 'react-tinder-card'
 import SwipeCard from './SwipeCard'
 import { useRef, useState} from "react"
-
+import { motion } from 'motion/react'
+import { Link } from 'react-router-dom'
 
 
 
@@ -13,6 +14,7 @@ const myObj =
   {"name":"Sonic the Hedgehog 3","backdrop_path":"https://media.themoviedb.org/t/p/w1066_and_h600_bestv2/zOpe0eHsq0A2NvNyBbtT6sj53qV.jpg", "poster_path":"https://www.themoviedb.org/t/p/w1280/d8Ryb8AunYAuycVKDp5HpdWPKgC.jpg" ,  "description":"Sonic, Knuckles, and Tails reunite against a powerful new adversary, Shadow, a mysterious villain with powers unlike anything they have faced before. With their abilities outmatched in every way, Team Sonic must seek out an unlikely alliance in hopes of stopping Shadow and protecting the planet.", "release_date": "13/11/1905"}
  
 ];
+//https://i.scdn.co/image/ab6775700000ee854949b03aad2e1184348cf6ff
 
 const Swipe = () => {
   // const [forceRender, setForceRender] = useState(0); // This will force re-render
@@ -74,6 +76,14 @@ const Swipe = () => {
     });
   };
 
+  const handleMovieClick = (movieData) => {
+    // Convert the object to a JSON string and set it as a cookie
+    document.cookie = `movieData=${encodeURIComponent(JSON.stringify(movieData))}; path=/; max-age=${60 * 60 * 24 * 7}`; // cookie expires in 7 days
+  };
+
+
+
+
   return (
     <>
     {/* <img src={myObj[myRef.current].backdrop_path}></img> */}
@@ -121,18 +131,41 @@ const Swipe = () => {
     <img src={myObj[index].poster_path} alt={myObj[index].name} className="rounded-lg" style={{ userSelect: 'none' }} />
   </TinderCard>
   <div className='relative flex flex-col items-center justify-center z-10 mt-40'>
-        <h2 className='text-6xl font-extrabold'>{myObj[index].name}</h2>
-        <p className='mt-5 font-medium'>{myObj[index].description}</p>
+        <h2 style={{ userSelect: 'none' }} className='text-6xl font-extrabold'>{myObj[index].name}</h2>
+        <p  style={{ userSelect: 'none' }} className='mt-5 font-medium'>{myObj[index].description}</p>
         <div className='flex flex-row space-x-8'>
-          <p className='mt-1'>{myObj[index].release_date}</p>
+          <p style={{ userSelect: 'none' }} className='mt-1'>{myObj[index].release_date}</p>
     </div>
 
     </div>
-        <div className='flex flex-row justify-center items-center space-x-10 mt-10 '>
-           <button  onClick={() => {onSwipe("left")}} className='buttons  hover:bg-blue-700 opacity-70 text-white text-2xl font-bold py-2 px-4 rounded'>Not Interested</button>
-           <button  onClick={() => {goBack()}} className='buttons  hover:bg-blue-700 opacity-70 text-white text-2xl font-bold py-2 px-4 rounded'>Unswipe</button>
-          <button  onClick={() => {onSwipe("right")}} className="buttons   hover:bg-blue-700 opacity-70 text-white text-2xl font-bold py-2 px-4 rounded">Watch</button>
-        </div>
+    <div className='flex flex-row justify-center items-center space-x-10 mt-8'>
+  <button onClick={() => {onSwipe("left")}} className='buttons hover:bg-red-700 hover:scale-150  opacity-70 text-white text-2xl font-bold py-2 px-4 rounded transition-all duration-300 ease-in-out'>
+    
+    <img src="src/Swipe/SwipButtonImages/pixil-frame-0 (2).png" alt="Not Interested" className="button-image h-10 w-10" />
+    {/* Not Interested */}
+  </button>
+  <button onClick={() => {goBack()}} className='buttons hover:bg-blue-700 opacity-70 text-white text-2xl font-bold py-2 px-4 rounded'>
+    Unswipe
+  </button>
+  {/* <motion.button whileHover={{scale: 50}} transition= {{duration: 0.125, ease: "easeInOut"}}> */}
+  <Link to={{
+        pathname: "/Match",
+        state: { data: myObj[index] }, // Passing the prop as state
+  }}
+   className="buttons hover:bg-green-700 hover:scale-150 opacity-70 text-white text-2xl font-bold py-2 px-4 rounded transition-all duration-300 ease-in-out "
+   onClick={() => handleMovieClick(myObj[index])} // Set cookie when the user clicks the link
+
+   
+   
+   >
+    <img src="src/Swipe/SwipButtonImages/pixil-frame-0 (1).png" alt="Watch" className="button-image h-10 w-10" />
+    {/* Watch */}
+  </Link>
+  
+</div>
+{/* hover:bg-green-700 */}
+
+
         {/* <h2 className='text-5xl'>{myObj[index].name}</h2> */}
         </div>
     
@@ -147,3 +180,5 @@ export default Swipe
 //        <button style={{ backgroundColor:  '#c3c4d3' }} onClick={()    => goBack()}>Undo swipe!</button>
 
 //"w-screen h-screen absolute inset-0 bg-cover bg-center blur-lg bg-[url("+myObj[myRef.current].backdrop_path+")]"}
+
+//rounded transition-all duration-300 ease-in-out
