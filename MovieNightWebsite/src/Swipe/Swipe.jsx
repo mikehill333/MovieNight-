@@ -5,6 +5,7 @@ import SwipeCard from './SwipeCard'
 import { useRef, useState} from "react"
 import { motion } from 'motion/react'
 import { Link } from 'react-router-dom'
+import Cookies from 'js-cookie';
 
 
 
@@ -78,7 +79,8 @@ const Swipe = () => {
 
   const handleMovieClick = (movieData) => {
     // Convert the object to a JSON string and set it as a cookie
-    document.cookie = `movieData=${encodeURIComponent(JSON.stringify(movieData))}; path=/; max-age=${60 * 60 * 24 * 7}`; // cookie expires in 7 days
+    // document.cookie = `movieData=${encodeURIComponent(JSON.stringify(movieData))}; path=/; max-age=${60 * 60 * 24 * 7}`; // cookie expires in 7 days
+    Cookies.set('movieData', JSON.stringify(myObj[index]), { expires: 7 });
   };
 
 
