@@ -19,7 +19,7 @@ const Sidebar = () => {
 
 
 
-      <div className='flex flex-col space-x-2 fixed'>
+      <div className='fixed top-0 left-0 z-50 flex flex-col space-y-2'>
         <button className="dropdown" onClick={() => setOpen(!open)}>
           <a href='#' className='three-lines'>
             <div className={`h-1 bg-white transition-all ${open ? 'w-1/2' : 'w-1/2'}`}></div>
@@ -32,7 +32,7 @@ const Sidebar = () => {
 
         <AnimatePresence>
           {open && (<motion.div initial={{ y: -100 }} animate={{ y: 0 }} exit={{ y: -50 }} transition={{ duration: 0.4 }}>
-            <div className="flex flex-col gap-5 " style={{ backgroundColor: 'rgba(0, 0, 0, 0.6)', height: 'calc(100vh - 60px)' }}>
+            <div className="flex flex-col gap-15 " style={{ backgroundColor: 'rgba(0, 0, 0, 0.6)', height: 'calc(100vh - 60px)' }}>
               {buttons.map((button, index) => (
                 <NavButton key={index} name={button} className="sidebar-button" />
               ))}
