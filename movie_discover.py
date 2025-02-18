@@ -46,14 +46,14 @@ genre_id_to_str = {
         37: 'Western'
 }
 
-def get_movies (answer_dict):
+def get_movies(answer_dict):
     '''
     Returns a list of movies based on parameters
 
     PARAMETERS:
         answer_dict: a dictionary of answers
             POSSIBLE KEYS:
-                "genre",
+                "genres": Array of genre strings,
                 "runtime",
                 "adult"
     RETURNS:
@@ -68,9 +68,11 @@ def get_movies (answer_dict):
 
 
     #checks to see if a key exists in dictionary, then assigns the value to the filter dictionary
-    if "genre" in answer_dict.keys():
+    if "genres" in answer_dict.keys():
+
         #gets the genre key from the answer dict then uses genres dict to get the genre ID
-        filters["with_genres"] = genre_str_to_id[answer_dict["genre"]]
+        #uses list concat with the join function to place | between options to allow for OR between genres
+        filters["with_genres"] = "|".join([str(genre_str_to_id[genre_str]) for genre_str in answer_dict["genres"]])
 
     if "runtime" in answer_dict.keys():
         #converts runtime range to lte and gte paramters
@@ -128,6 +130,7 @@ def apiCall(urlType, filters):
     }
     response = requests.get(url, headers=headers)
     response_dict = json.loads(response.text)
+    print(url)
     return response_dict
 
 def filterResponse(response_item, keys_to_keep):
@@ -219,6 +222,6 @@ def getCastByID(id):
     return response["cast"]
 
 
-print(get_movies({"genre":"Drama", "adult":"False", "runtime": "0-1"}))
+print(get_movies({"genres":["Drama", "Comedy"], "adult":"False", "runtime": "0-1"}))
 # print(getWatchProviderByID(1241982))
 # print(getCastByID(1241982))
