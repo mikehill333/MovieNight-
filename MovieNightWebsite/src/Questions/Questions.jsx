@@ -96,8 +96,9 @@ const Questions = () => {
             ))}
             
                         </Card>
+
                         <Link to='/Swipe' className='buttons hover:bg-blue-700  opacity-90 text-white text-5xl font-bold py-2 px-4 rounded' style= {{backgroundColor: 'rgba(15, 170, 235, 0.2)'}}>Submit</Link>
-                     
+                      
 
 
 
