@@ -6,6 +6,7 @@ const FAQ = () => {
   return (
     <>
     <Sidebar className="left-0 top-0"/>
+    <h1>FAQ</h1>
     <div className='h-screen flex items-center justify-center'>
         <Infobox/>
     </div>
