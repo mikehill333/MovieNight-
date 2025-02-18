@@ -24,6 +24,7 @@ const QuestionBox = ({label,options}) => {
       disablePortal
       options={options}
       sx={{ width: 300 }}
+      multiple= {true}
       renderInput={(params) => <TextField {...params} label={label} />}
     />
     </Stack>

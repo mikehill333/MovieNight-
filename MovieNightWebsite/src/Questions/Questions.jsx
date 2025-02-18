@@ -10,11 +10,19 @@ import Typography from '@mui/material/Typography';
 import Autocomplete  from '@mui/material/Autocomplete';
 import TextField from '@mui/material/TextField';
 import QuestionBox from './QuestionBox';
+import { Stack } from '@mui/material';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 
 let questionData= [
-    ["Favorite Genre?"],
-    ["How do I contact support?"]];
+    ["Favorite Genres?"],
+    ["Age Ratings"],
+    ["Decade"],
+    ["Country Of Origin"],
+    ["Current Mood"]
+];
+
 const options = [[
         "Action", "Adventure", "Animation", "Comedy", "Crime", "Documentary", 
         "Drama", "Family", "Fantasy", "History", "Horror", "Music", 
@@ -22,9 +30,33 @@ const options = [[
         "War", "Western"
       ], [
         "U","PG","12","15","18"
-      ]]
+      ],
+      ["1900s", "1910s", "1920s", "1930s", "1940s", "1950s", "1960s", 
+        "1970s", "1980s", "1990s", "2000s", "2010s", "2020s"],
+        [
+            "United States", "Canada", "United Kingdom", "Australia", "Germany", 
+            "France", "Italy", "Japan", "Spain", "Mexico", "India", "South Korea", 
+            "China", "Brazil", "Russia", "Belgium", "Netherlands", "Sweden", "Denmark", 
+            "Finland", "Norway", "Poland", "Switzerland", "Argentina", "Chile", 
+            "South Africa", "Turkey", "Greece", "Ireland", "Portugal", "New Zealand", 
+            "Czech Republic", "Hungary", "Romania", "Egypt", "Thailand", "Israel", 
+            "Malaysia", "Singapore", "Indonesia", "Philippines", "Vietnam", "Saudi Arabia", 
+            "United Arab Emirates", "Kuwait", "Qatar", "Lebanon", "Pakistan", "Bangladesh", 
+            "Nigeria", "Kenya", "Peru", "Colombia", "Venezuela"
+          ],
+[
+  "Happy", "Sad", "Romantic", "Exciting", "Funny", "Mysterious", 
+  "Dark", "Inspiring", "Suspenseful", "Emotional", "Nostalgic", 
+   "Uplifting", "Action-packed", 
+  "Relaxing", "Thought-provoking", "Energetic", "Creepy", "Surreal"
+]
+    
+    ]
 
 const Questions = () => {
+
+
+
 
     return (
 
@@ -35,12 +67,24 @@ const Questions = () => {
 
 
 
-        <Card variant="outlined" sx={{ maxWidth: 750}}>
+
+        <Card variant="outlined" sx={{ maxWidth: 750}} className='mb-10'>
             {questionData.map((question, index) => (
                 <>
                 <Box key={index} sx={{ p: 1 }}>
-                <QuestionBox key={index} label={question[0]} options={options[index]} />
-                       
+                {/* <QuestionBox key={index} label={question[0]} options={options[index]} /> */}
+                    <Stack
+                        direction="column"
+                        sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
+                        <Autocomplete
+                        disablePortal
+                        options={options[index]}
+                        sx={{ width: 300 }}
+                        multiple= {true}
+                        renderInput={(params) => <TextField {...params} label={question[0]} />}
+                        />
+                        </Stack>
+                                        
                 <Divider sx={{ bgcolor: "red", height:2,mt:2}}/>
                 </Box >
 
@@ -50,7 +94,10 @@ const Questions = () => {
 
                 </>
             ))}
+            
                         </Card>
+                        <Link to='/Swipe' className='buttons hover:bg-blue-700  opacity-90 text-white text-5xl font-bold py-2 px-4 rounded' style= {{backgroundColor: 'rgba(15, 170, 235, 0.2)'}}>Submit</Link>
+                     
 
 
 
