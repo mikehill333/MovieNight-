@@ -2,7 +2,7 @@ import requests, json
 
 
 #genre to genre id conversion
-genres = {
+genre_str_to_id = {
         'Action': 28, 
         'Adventure': 12, 
         'Animation': 16, 
@@ -24,17 +24,40 @@ genres = {
         'Western': 37
 }
 
+genre_id_to_str = {
+        28: 'Action',
+        12: 'Adventure', 
+        16: 'Animation', 
+        35: 'Comedy', 
+        80: 'Crime', 
+        99: 'Documentary', 
+        18: 'Drama', 
+        10751: 'Family', 
+        14: 'Fantasy', 
+        36: 'History', 
+        27: 'Horror', 
+        10402: 'Music', 
+        9648: 'Mystery', 
+        10749: 'Romance', 
+        878: 'Science Fiction', 
+        10770: 'TV Movie', 
+        53: 'Thriller', 
+        10752: 'War', 
+        37: 'Western'
+}
+
 def get_movies (answer_dict):
     '''
     Returns a list of movies based on parameters
+
     PARAMETERS:
-    answer_dict - a dictionary of answers
-    POSSIBLE KEYS:
-    "genre",
-    "runtime",
-    "adult"
-    RETURN:
-    json object of movies
+        answer_dict: a dictionary of answers
+            POSSIBLE KEYS:
+                "genre",
+                "runtime",
+                "adult"
+    RETURNS:
+        response_dict["results"]:  a dictionary representation of a json object of movies, which contains only the needed keys
     '''
     #default filters
     filters = {
@@ -47,7 +70,7 @@ def get_movies (answer_dict):
     #checks to see if a key exists in dictionary, then assigns the value to the filter dictionary
     if "genre" in answer_dict.keys():
         #gets the genre key from the answer dict then uses genres dict to get the genre ID
-        filters["with_genres"] = genres[answer_dict["genre"]]
+        filters["with_genres"] = genre_str_to_id[answer_dict["genre"]]
 
     if "runtime" in answer_dict.keys():
         #converts runtime range to lte and gte paramters
@@ -68,13 +91,16 @@ def get_movies (answer_dict):
     response_dict = apiCall(urlType, filters)
 
     #list of keys that need returning
-    keys_to_keep = ("backdrop_path", "id", "title", "overview", "poster_path")
+    keys_to_keep = ("backdrop_path", "id", "title", "overview", "poster_path", "release_date", "genre_ids")
 
     #this results in less memory usage as a duplicate dictionary is not created
     #this also allows the responses to include more or less keys over time, as long as the keys to keep remain constant
     #loops through each movie dictionary
     for response_item in response_dict["results"]:
         filterResponse(response_item, keys_to_keep)
+        if "genre_ids" in response_item.keys():
+            response_item["genres"] = genreIdToStringArray(response_item["genre_ids"])
+            response_item.pop("genre_ids", None)
 
     return response_dict["results"]
 
@@ -82,12 +108,12 @@ def apiCall(urlType, filters):
     '''
     Makes a GET request to TMDb API with the specified filters
 
-    Arguments passed to the function:
+    PARAMETERS:
         urlType: The type of the API to be called
         filters: A dictionary of query parameters to filter the API request
 
-    Returns:
-        dict: The JSON response from the API as a dictionary, which contains the requested data
+    RETURNS:
+        response_dict: The JSON response from the API as a dictionary, which contains the requested data
 
     '''
     url = "https://api.themoviedb.org/3/"
@@ -108,19 +134,46 @@ def filterResponse(response_item, keys_to_keep):
     '''
     Filters response_item by removing all keys that are not in keys_to_keep
 
-    Arguments passed to the function:
+    PARAMETERS:
         response_item: The dictionary from which unwanted keys are removed
-        keys_to_keep: A list of keys that should be retained in the dictionary
+        keys_to_keep: A tuple of keys that should be retained in the dictionary
 
-    Returns:
-        dict: The updated dictionary with only the keys present in the keys_to_keep list
+    RETURNS:
+        None: dict is passed by reference so no result needs to be returned
     '''
     #creates a list of the keys to avoid errors with iterating over a changing dictionary
     for key in list(response_item.keys()):
         if key not in keys_to_keep: 
             response_item.pop(key, None)
 
+def genreIdToStringArray(genre_ids):
+    '''
+    Converts genre ids to genre strings
+
+    PARAMETERS:
+        genre_ids: An array of genre ids
+
+    RETURNS:
+        output_array: An array of genre strings corresponding to the input ids
+    '''
+    output_array = []
+    for genre_id in genre_ids:
+        output_array.append(genre_id_to_str[genre_id])
+    return output_array
+
 def mergeKeyArraysToArrayWithFilter(dictionary, keys_to_merge, merge_key, keys_to_keep):
+    '''
+    Merges keys into one key which contains an array, filters the objects that are being merged
+
+    PARAMETERS:
+        dictionary: The dictionary which contains the keys to merge
+        keys_to_merge: A tuple of keys that need merging
+        merge_key: The key where the result of the merge will be placed
+        keys_to_keep: A tuple of keys that need removing during the object filtering
+
+    RETURNS: 
+        None: dict is passed by reference so no result needs to be returned
+    '''
     dictionary[merge_key] = []
     for key in keys_to_merge:
         if key in dictionary.keys():
@@ -130,24 +183,42 @@ def mergeKeyArraysToArrayWithFilter(dictionary, keys_to_merge, merge_key, keys_t
             dictionary.pop(key, None)
 
 def getWatchProviderByID(id):
+    '''
+    Returns a dictionary of watch providers for a given movie
+
+    PARAMETERS:
+        id: The id of the movie, either string or integer
+
+    RETURNS:
+        response["results"]: a dictionary representation of a json object of watch providers, which contains only the needed keys
+    '''
     urlType = f"movie/{id}/watch/providers"
     response = apiCall(urlType, {})
-    keys_to_keep = {"logo_path", "provider_name"}
-    keys_to_merge = {"flatrate", "rent", "buy"}
+    keys_to_keep = ("logo_path", "provider_name")
+    keys_to_merge = ("flatrate", "rent", "buy")
     for country_dict in response["results"].values():
         mergeKeyArraysToArrayWithFilter(country_dict, keys_to_merge, "providers", keys_to_keep)
     return response["results"]
 
 
-def getCreditsByID(id):
+def getCastByID(id):
+    '''
+    Returns a dictionary of cast for a given movie
+
+    PARAMETERS:
+        id: The id of the movie, either string or integer
+
+    RETURNS:
+        response["cast"]: a dictionary representation of a json object of cast, which contains only the needed keys
+    '''
     urlType = f"movie/{id}/credits"
     response = apiCall(urlType, {})
-    keys_to_keep = {"id", "name", "character"}
+    keys_to_keep = ("id", "name", "character")
     for cast_member in response["cast"]:
         filterResponse(cast_member, keys_to_keep)
     return response["cast"]
 
 
 print(get_movies({"genre":"Drama", "adult":"False", "runtime": "0-1"}))
-print(getWatchProviderByID(1241982))
-print(getCreditsByID(1241982))
+# print(getWatchProviderByID(1241982))
+# print(getCastByID(1241982))
