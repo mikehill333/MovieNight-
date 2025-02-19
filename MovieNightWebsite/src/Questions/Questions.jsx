@@ -12,7 +12,8 @@ import TextField from '@mui/material/TextField';
 import QuestionBox from './QuestionBox';
 import { Stack } from '@mui/material';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import axios from "axios";
 
 
 let questionData= [
@@ -55,56 +56,83 @@ const options = [[
 
 const Questions = () => {
 
+  //holds the state of each of the selected answers in the survey
+  const [responses, setResponses] = useState(
+    questionData.map(() => [])
+  );
 
+  //handles the change in the selections by setting the dictionary containing the current
+  //survey a new and updated dictionary while keeping other values the same
+  const handleChange = (event, newValue, index) => {
+    const updatedResponses = [...responses];
+    updatedResponses[index] = newValue;
+    setResponses(updatedResponses);
+  };
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-    return (
+    //testing
+    console.log("Form submitted with Responses:", responses)
 
+    try {
+      //send the response to the backend using axios
+      const response = await axios.post("http://127.0.0.1:5000", { responses });
 
+      //Log the response data
+      console.log("Backend response to the Survey submitted: ", response.data);
 
-    <div className='items-center absolute top-60 ' >
+      //Navigate to the "Swipe" page after the response and request was successful
+      const navigate = useNavigate();
+      navigate("/Swipe", { state: { responseData: data } }); //give the data retrieved to the swipe component as a state
 
+    } catch (error) {
+      console.log("Backend not happy with you >:( backend says: ", error);
+    }
+  };
 
-
-
+  return (
+    <form onSubmit={handleSubmit}>
+      <div className='items-center absolute top-60 ' >
 
         <Card variant="outlined" sx={{ maxWidth: 750}} className='mb-10'>
-            {questionData.map((question, index) => (
-                <>
+          {questionData.map((question, index) => (
+              <>
                 <Box key={index} sx={{ p: 1 }}>
                 {/* <QuestionBox key={index} label={question[0]} options={options[index]} /> */}
-                    <Stack
-                        direction="column"
-                        sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
-                        <Autocomplete
-                        disablePortal
-                        options={options[index]}
-                        sx={{ width: 300 }}
-                        multiple= {true}
-                        renderInput={(params) => <TextField {...params} label={question[0]} />}
-                        />
-                        </Stack>
+                  <Stack
+                    direction="column"
+                    sx={{ justifyContent: 'space-between', alignItems: 'center' }}
+                  >
+                    <Autocomplete
+                      disablePortal
+                      options={options[index]}
+                      sx={{ width: 300 }}
+                      multiple= {true}
+                      value={responses[index]} //Set the current values from the current survey dictionary
+                      onChange={(event, newValue) => handleChange(event, newValue, index)}
+                      renderInput={(params) => <TextField {...params} label={question[0]} />}
+                    />
+                  </Stack>
                                         
-                <Divider sx={{ bgcolor: "red", height:2,mt:2}}/>
+                  <Divider sx={{ bgcolor: "red", height:2,mt:2}}/>
                 </Box >
+              </>
+              )
+            )} 
 
+          </Card>
 
-               
-
-
-                </>
-            ))}
-            
-                        </Card>
-
-                        <Link to='/Swipe' className='buttons hover:bg-blue-700  opacity-90 text-white text-5xl font-bold py-2 px-4 rounded' style= {{backgroundColor: 'rgba(15, 170, 235, 0.2)'}}>Submit</Link>
-                      
-
-
-
-
-        </div>
-    )
+          <button 
+            type='submit' 
+            className='buttons hover:bg-blue-700  opacity-90 text-white text-5xl font-bold py-2 px-4 rounded' 
+            style= {{backgroundColor: 'rgba(15, 170, 235, 0.2)'}}
+          >
+            Submit
+          </button>               
+      </div>
+    </form>
+  )
 }
 
 export default Questions

@@ -6,7 +6,7 @@ import { useRef, useState} from "react"
 import { motion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import Cookies from 'js-cookie';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 
 
@@ -46,6 +46,12 @@ const Swipe = () => {
   // const myRef= useRef(1); // Reference to store the current index without re-rendering
   const [index, setIndex] = useState(0);
 
+  //Access the state passed from the handleSubmit function in the survey/quiz
+  const location = useLocation();
+  const { responseData } = location.state || {}; // If no state is passed, use an empty object
+
+  //testing
+  console.log("Received response data now in Swipe component: ", responseData)
   
 // const onSwipeButton =(direction) =>
 // {
