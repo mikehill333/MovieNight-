@@ -77,7 +77,7 @@ const Questions = () => {
 
     try {
       //send the response to the backend using axios
-      const response = await axios.post("http://127.0.0.1:5000", { responses });
+      const response = await axios.post("http://127.0.0.1:5000/api/Surveys"/* ${userId} once you added sessionID*/, { responses });
 
       //Log the response data
       console.log("Backend response to the Survey submitted: ", response.data);
