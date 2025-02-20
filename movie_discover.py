@@ -1,4 +1,4 @@
-import requests, json
+import requests, json, datetime
 
 
 #genre to genre id conversion
@@ -55,7 +55,8 @@ def get_movies(answer_dict):
             POSSIBLE KEYS:
                 "genres": Array of genre strings,
                 "runtime",
-                "adult"
+                "adult",
+                "release_date_range": Array of release date, [0] = start, [1] = end, [0] = "Null" for no lower bound, [1] = current year for no upper bound (upper bound is today)
     RETURNS:
         response_dict["results"]:  a dictionary representation of a json object of movies, which contains only the needed keys
     '''
@@ -86,6 +87,14 @@ def get_movies(answer_dict):
 
     if "adult" in answer_dict.keys(): 
         filters["include_adult"] = answer_dict["adult"]
+
+    if "release_date_range" in answer_dict.keys():
+        if answer_dict["release_date_range"][0] != "Null":
+            filters["release_date.gte"] = f"{answer_dict["release_date_range"][0]}-01-01"
+        if str(answer_dict["release_date_range"][1]) == datetime.datetime.now().strftime("%Y"):
+            filters["release_date.lte"] = datetime.datetime.now().strftime("%Y-%m-%d")
+        else:
+            filters["release_date.lte"] = f"{answer_dict["release_date_range"][1]}-12-31"
 
 
     urlType = "discover/movie?"
@@ -222,6 +231,6 @@ def getCastByID(id):
     return response["cast"]
 
 
-print(get_movies({"genres":["Drama", "Comedy"], "adult":"False", "runtime": "0-1"}))
+print(get_movies({"genres":["Drama", "Comedy"], "adult":"False", "runtime": "0-1", "release_date_range": ["Null", 2025]}))
 # print(getWatchProviderByID(1241982))
 # print(getCastByID(1241982))
