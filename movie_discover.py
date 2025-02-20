@@ -63,7 +63,7 @@ def get_movies(answer_dict):
     #default filters
     filters = {
         "page": 1,
-        "language": "en-US"
+        "language": "en-US",
     }
     
 
@@ -95,6 +95,10 @@ def get_movies(answer_dict):
             filters["release_date.lte"] = datetime.datetime.now().strftime("%Y-%m-%d")
         else:
             filters["release_date.lte"] = f"{answer_dict["release_date_range"][1]}-12-31"
+
+    if "certification" in answer_dict.keys():
+        filters["certification_country"] = answer_dict["certification"]["country"]
+        filters["certification"] = answer_dict["certification"]["rating"]
 
 
     urlType = "discover/movie?"
@@ -231,6 +235,10 @@ def getCastByID(id):
     return response["cast"]
 
 
-print(get_movies({"genres":["Drama", "Comedy"], "adult":"False", "runtime": "0-1", "release_date_range": ["Null", 2025]}))
+print(get_movies({"genres":["Comedy"],
+                "adult":"False", 
+                "runtime": "1-2", 
+                "release_date_range": ["Null", 2025], 
+                "certification": {"country" : "GB", "rating": "PG"}}))
 # print(getWatchProviderByID(1241982))
 # print(getCastByID(1241982))
