@@ -8,12 +8,12 @@ db = SQLAlchemy(app)
 api = Api(app)
 
 class SurveysModel(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
+    session_id = db.Column(db.String(36), primary_key=True) #UUID as a primary key
     genre = db.Column(db.String(80), unique=True, nullable=False)
     mood = db.Column(db.String(80), unique=True, nullable=False)
 
     def __repr__(self):
-        return f"Survey(genre = {self.genre}, mood = {self.mood})"
+        return f"Survey(session_id={self.session_id}, genre = {self.genre}, mood = {self.mood})"
 
 survey_args = reqparse.RequestParser()
 survey_args.add_argument('genre', type=str, required=True,  help="genre cannot be blank")
@@ -70,7 +70,7 @@ class Survey(Resource):
         return surveys, 200
     
 api.add_resource(Surveys, '/api/Surveys')
-api.add_resource(Survey, '/api/Surveys/<int:id>')
+api.add_resource(Survey, '/api/Surveys/<string:id>')
 
 @app.route('/api')
 def homeApi():
