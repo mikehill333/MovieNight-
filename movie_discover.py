@@ -56,7 +56,7 @@ def get_movies(answer_dict):
                 "genres": Array of genre strings,
                 "runtime",
                 "adult",
-                "release_date_range": Array of release date, [0] = start, [1] = end, [0] = "Null" for no lower bound, [1] = current year for no upper bound (upper bound is today)
+                "release_date_range": Array of release date, [0] = start, [1] = end, [0] = "Null" for no lower bound, [1] = current year for no upper bound (upper bound is today, so all films have been released)
     RETURNS:
         response_dict["results"]:  a dictionary representation of a json object of movies, which contains only the needed keys
     '''
