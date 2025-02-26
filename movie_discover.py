@@ -89,7 +89,7 @@ def get_movies(answer_dict):
         filters["include_adult"] = answer_dict["adult"]
 
     if "release_date_range" in answer_dict.keys():
-        if answer_dict["release_date_range"][0] != "Null":
+        if answer_dict["release_date_range"][0] != "1900":
             filters["release_date.gte"] = f"{answer_dict["release_date_range"][0]}-01-01"
         if str(answer_dict["release_date_range"][1]) == datetime.datetime.now().strftime("%Y"):
             filters["release_date.lte"] = datetime.datetime.now().strftime("%Y-%m-%d")
