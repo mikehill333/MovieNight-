@@ -4,6 +4,8 @@ import Questions from './Questions'
 
 
 const Quiz = () => {
+
+  
   return (
     <>
     <Sidebar className="left-0 top-0"/>

@@ -8,7 +8,6 @@ import { AnimatePresence, motion } from 'motion/react';
 let buttons = ["Home", "Settings", "Update Preferences", "Manage Account"];
 
 
-
 const Sidebar = () => {
   const [open, setOpen] = useState(false)
 
@@ -19,10 +18,10 @@ const Sidebar = () => {
 
 
 
-      <div className='fixed top-0 left-0 z-50 flex flex-col space-y-2'>
+      <div className='fixed top-0 left-0 z-50 flex flex-col space-y-2 mt-[-22px]'>
         <button className="dropdown" onClick={() => setOpen(!open)}>
-          <a href='#' className='three-lines'>
-            <div className={`h-1 bg-white transition-all ${open ? 'w-1/2' : 'w-1/2'}`}></div>
+          <a href='#' className='three-lines '>
+            <div className={`h-1  bg-white transition-all ${open ? 'w-1/2' : 'w-1/2'}`}></div>
             <div className={`h-1 bg-white transition-all ${open ? 'w-1/2' : 'w-1/4'}`}></div>
             <div className={`h-1 bg-white transition-all ${open ? 'w-1/2' : 'w-1/4'}`}></div>
           </a>

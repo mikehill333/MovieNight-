@@ -12,8 +12,12 @@ import TextField from '@mui/material/TextField';
 import QuestionBox from './QuestionBox';
 import { Stack } from '@mui/material';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import Cookies from 'js-cookie';
+import { data, Link } from 'react-router-dom';
+import Slider from '@mui/material/Slider';
 
+
+// api dictonary
 
 let questionData= [
     ["Favorite Genres?"],
@@ -55,7 +59,25 @@ const options = [[
 
 const Questions = () => {
 
+    // const answers =  JSON.parse(Cookies.get('answers'));
 
+    const [selectedOptions, setSelectedOptions] = useState(new Array(questionData.length).fill([]));
+
+    // Step 2: Handle change in Autocomplete selection
+    const handleChange = (event, value, index) => {
+        const updatedSelectedOptions = [...selectedOptions];
+        updatedSelectedOptions[index]= value;
+        setSelectedOptions(updatedSelectedOptions);
+        
+    };
+
+    // Step 3: Handle submit (passing selected data to another page)
+    const handleSubmit = () => {
+        /// send to backend
+        console.log("Selected data: ", selectedOptions);
+        Cookies.set('answers', JSON.stringify(selectedOptions), { expires: 7 });
+
+    };
 
 
     return (
@@ -76,11 +98,13 @@ const Questions = () => {
                     <Stack
                         direction="column"
                         sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
+
                         <Autocomplete
                         disablePortal
                         options={options[index]}
                         sx={{ width: 300 }}
-                        multiple= {true}
+                        multiple= {question[0] != "Decade"}
+                        onChange={(e, value) => handleChange(e, value, index)} 
                         renderInput={(params) => <TextField {...params} label={question[0]} />}
                         />
                         </Stack>
@@ -97,7 +121,7 @@ const Questions = () => {
             
                         </Card>
 
-                        <Link to='/Swipe' className='buttons hover:bg-blue-700  opacity-90 text-white text-5xl font-bold py-2 px-4 rounded' style= {{backgroundColor: 'rgba(15, 170, 235, 0.2)'}}>Submit</Link>
+                        <Link to='/Swipe' onClick={handleSubmit} className='buttons hover:bg-blue-700  opacity-90 text-white text-5xl font-bold py-2 px-4 rounded' style= {{backgroundColor: 'rgba(15, 170, 235, 0.2)'}}>Submit</Link>
                       
 
 

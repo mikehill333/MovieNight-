@@ -10,13 +10,10 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
 
-let qaData = [
-    ["What is this website about?", "This website provides information and resources on various topics."],
-    ["How do I contact support?", "You can reach out via the 'Contact Us' page or email us at support@example.com."],
-    ["Is there a mobile version?", "Yes! This website is fully responsive and works on mobile devices."]];
 
 
-const Infobox = () => {
+
+const Infobox = ({data}) => {
 
     return (
 
@@ -24,7 +21,7 @@ const Infobox = () => {
 
     <div className='items-center absolute top-60 ' >
         <Card variant="outlined" sx={{ maxWidth: 750}}>
-            {qaData.map((item, index) => (
+            {data.map((item, index) => (
                 <>
                 <Box key={index} sx={{ p: 1 }}>
                         <Stack
