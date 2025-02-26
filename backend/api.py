@@ -1,3 +1,4 @@
+import uuid
 from flask import Flask, request, jsonify
 from flask_sqlalchemy import SQLAlchemy
 from flask_restful import Resource, Api, reqparse, fields,marshal_with, abort
@@ -20,10 +21,17 @@ survey_args.add_argument('genre', type=str, required=True,  help="genre cannot b
 survey_args.add_argument('mood', type=str, required=True,  help="mood cannot be blank")
 
 surveyFields = {
-    'id':fields.Integer,
+    'session_id':fields.String,
     'genre':fields.String,
     'mood':fields.String
 }
+
+class Session(Resource):
+    def post(self):
+        session_id = str(uuid.uuid4()) #generate a uniques session id
+        return jsonify({"session_id": session_id})
+    
+api.add_resource(Session, "/api/get-session")
 
 class Surveys(Resource):
     @marshal_with(surveyFields)
