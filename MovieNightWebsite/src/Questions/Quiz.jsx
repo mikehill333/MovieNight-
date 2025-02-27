@@ -4,11 +4,13 @@ import Questions from './Questions'
 
 
 const Quiz = () => {
+
+  
   return (
     <>
     <Sidebar className="left-0 top-0"/>
     <h1>Questions</h1>
-    <div className='h-screen flex items-center justify-center'>
+    <div className='h-screen max-h-90vh flex items-center justify-center'>
         <Questions/>
     </div>
         

@@ -16,12 +16,12 @@ import { useNavigate, useLocation } from 'react-router-dom';
 ////////////////////////////////////////////////////////////////////////////////////////////////
 const fetchMovies= async () => 
 {
-  
+
 }
 const myObj = 
- [{"title":"Goodfellas","backdrop_path":"https://media.themoviedb.org/t/p/w1066_and_h600_bestv2/7TF4p86ZafnxFuNqWdhpHXFO244.jpg", "poster_path":"https://image.tmdb.org/t/p/w500/aKuFiU82s5ISJpGZp7YkIr3kCUd.jpg" ,  "overview":"The true story of Henry Hill, a half-Irish, half-Sicilian Brooklyn kid who is adopted by neighbourhood gangsters at an early age and climbs the ranks of a Mafia family under the guidance of Jimmy Conway", "release_date": "21/12/2005","id":21, genres:["horror"]},
-  {"title":"Lady Vengeance ","backdrop_path":"https://media.themoviedb.org/t/p/w1066_and_h600_bestv2/wufzbjsLm0tUvbFOgGL6zzrJQe.jpg", "poster_path":"https://media.themoviedb.org/t/p/w600_and_h900_bestv2/3Oy3iLMqD79us2iAUD6fKqWebYU.jpg" ,  "overview":"Released after being wrongfully convicted and imprisoned for 13 years, a woman begins executing her elaborate plan of retribution", "release_date": "02/10/2006 ","id":22, genres:["horror"]},
-  {"title":"Sonic the Hedgehog 3","backdrop_path":"https://media.themoviedb.org/t/p/w1066_and_h600_bestv2/zOpe0eHsq0A2NvNyBbtT6sj53qV.jpg", "poster_path":"https://www.themoviedb.org/t/p/w1280/d8Ryb8AunYAuycVKDp5HpdWPKgC.jpg" ,  "overview":"Sonic, Knuckles, and Tails reunite against a powerful new adversary, Shadow, a mysterious villain with powers unlike anything they have faced before. With their abilities outmatched in every way, Team Sonic must seek out an unlikely alliance in hopes of stopping Shadow and protecting the planet.", "release_date": "13/11/1905","id":23, genres:["horror"]}
+ [{"title":"Goodfellas","backdrop_path":"https://media.themoviedb.org/t/p/w1066_and_h600_bestv2/7TF4p86ZafnxFuNqWdhpHXFO244.jpg", "poster_path":"https://image.tmdb.org/t/p/w500/aKuFiU82s5ISJpGZp7YkIr3kCUd.jpg" ,  "overview":"The true story of Henry Hill, a half-Irish, half-Sicilian Brooklyn kid who is adopted by neighbourhood gangsters at an early age and climbs the ranks of a Mafia family under the guidance of Jimmy Conway", "release_date": "21/12/2005","id":21, genres:["Drama", "Crime"]},
+  {"title":"Lady Vengeance ","backdrop_path":"https://media.themoviedb.org/t/p/w1066_and_h600_bestv2/wufzbjsLm0tUvbFOgGL6zzrJQe.jpg", "poster_path":"https://media.themoviedb.org/t/p/w600_and_h900_bestv2/3Oy3iLMqD79us2iAUD6fKqWebYU.jpg" ,  "overview":"Released after being wrongfully convicted and imprisoned for 13 years, a woman begins executing her elaborate plan of retribution", "release_date": "02/10/2006 ","id":22, genres:["Horror", "Crime"]},
+  {"title":"Sonic the Hedgehog 3","backdrop_path":"https://media.themoviedb.org/t/p/w1066_and_h600_bestv2/zOpe0eHsq0A2NvNyBbtT6sj53qV.jpg", "poster_path":"https://www.themoviedb.org/t/p/w1280/d8Ryb8AunYAuycVKDp5HpdWPKgC.jpg" ,  "overview":"Sonic, Knuckles, and Tails reunite against a powerful new adversary, Shadow, a mysterious villain with powers unlike anything they have faced before. With their abilities outmatched in every way, Team Sonic must seek out an unlikely alliance in hopes of stopping Shadow and protecting the planet.", "release_date": "13/11/1905","id":23, genres:["Family", "Action"]}
  
 ];
 
