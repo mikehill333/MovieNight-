@@ -139,7 +139,7 @@ const Questions = () => {
                     disablePortal
                     options={options[index]}
                     sx={{ width: 300 }}
-                    multiple={question[0] != "Decade"}
+                    multiple={true}
                     onChange={(e, value) => handleChange(e, value, index)}
                     renderInput={(params) => <TextField {...params} label={question[0]} />}
                   />}
