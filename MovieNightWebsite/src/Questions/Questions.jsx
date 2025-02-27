@@ -21,7 +21,7 @@ import Slider from '@mui/material/Slider';
 
 let questionData= [
     ["Favorite Genres?"],
-    ["Age Ratings"],
+    ["Age Rating"],
     ["Decade"],
     ["Country Of Origin"],
     ["Current Mood"]
@@ -35,8 +35,12 @@ const options = [[
       ], [
         "U","PG","12","15","18"
       ],
-      ["1900s", "1910s", "1920s", "1930s", "1940s", "1950s", "1960s", 
-        "1970s", "1980s", "1990s", "2000s", "2010s", "2020s"],
+      //["1900s", "1910s", "1920s", "1930s", "1940s", "1950s", "1960s", 
+     //   "1970s", "1980s", "1990s", "2000s", "2010s", "2020s"]
+     // 
+     Array.from({ length: 2024 - 1900 + 1 }, (_, index) => 1900 + index)
+     
+     ,
         [
             "United States", "Canada", "United Kingdom", "Australia", "Germany", 
             "France", "Italy", "Japan", "Spain", "Mexico", "India", "South Korea", 
@@ -59,15 +63,53 @@ const options = [[
 
 const Questions = () => {
 
+
+
     // const answers =  JSON.parse(Cookies.get('answers'));
 
+
+    // API call for age ratings for country (letters in order)
+    const ageRatings=[ "U","PG","12","15","18"  ];
+
+
     const [selectedOptions, setSelectedOptions] = useState(new Array(questionData.length).fill([]));
+    const [rating, setRating]  = React.useState([0,ageRatings.length]);
+    const  [years, setYears] = React.useState([1900,2025]);
+    
+    let marks =[];
+
+    for( let i =0; i<ageRatings.length; i++)
+    {
+        marks.push({
+            value: i,
+            label: `${ageRatings[i]}`
+    })
+    }
+
+
+
+    // const handleChangeSlider = (event, index, newValue) => {
+    //     const updatedSelectedOptions = [...selectedOptions];
+    //     updatedSelectedOptions[decadeIndex] = newValue;
+    //     setSelectedOptions(updatedSelectedOptions);
+    //     setYears(newValue);
+    //     console.log(selectedOptions);
+    //   };
+
+    
 
     // Step 2: Handle change in Autocomplete selection
     const handleChange = (event, value, index) => {
         const updatedSelectedOptions = [...selectedOptions];
         updatedSelectedOptions[index]= value;
+        if (questionData[index][0] === "Decade") {
+            setYears(value); // This works for slider values as well
+        }
+        if (questionData[index][0] === "Age Rating") {
+            setRating(value); // This works for slider values as well
+        }
         setSelectedOptions(updatedSelectedOptions);
+        console.log(updatedSelectedOptions);
         
     };
 
@@ -99,14 +141,65 @@ const Questions = () => {
                         direction="column"
                         sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
 
-                        <Autocomplete
+                      { (question[0] != "Decade" && question[0] != "Age Rating") && <Autocomplete
                         disablePortal
                         options={options[index]}
                         sx={{ width: 300 }}
                         multiple= {question[0] != "Decade"}
                         onChange={(e, value) => handleChange(e, value, index)} 
                         renderInput={(params) => <TextField {...params} label={question[0]} />}
-                        />
+                        />}
+
+{ (question[0] == "Decade" ) && 
+    <Box sx={{ width: "100%", px: 2.5 }}> 
+<span>Years</span>
+  <Slider 
+  getAriaLabel={() => "Year"}
+  min= {1900}
+  max= {2025}
+  value={years}
+  onChange={(e, value) => handleChange(e, value, index )}
+  valueLabelDisplay="auto"
+  marks= {
+[
+    {
+        value: 1900,
+        label: `1900`
+},    {
+    value: 2025,
+    label: `2025`
+}]
+  }
+
+
+
+/>
+</Box>
+}
+
+{ (question[0] == "Age Rating" ) && 
+    <Box sx={{ width: "100%", px: 2.5 }}> 
+<span>Age Rating</span>
+  <Slider 
+  getAriaLabel={() => "Age Rating"}
+  min= {0}
+  max= {ageRatings.length-1}
+  value={rating}
+  onChange={(e, value) => handleChange(e, value, index )}
+ valueLabelDisplay="off"
+ marks= {marks}
+
+
+
+/>
+</Box> }
+{/* <Slider
+        getAriaLabel={() => 'Temperature range'}
+        value={value}
+        onChange={handleChange}
+        valueLabelDisplay="auto"
+        getAriaValueText={valuetext}
+      /> */}
                         </Stack>
                                         
                 <Divider sx={{ bgcolor: "red", height:2,mt:2}}/>
