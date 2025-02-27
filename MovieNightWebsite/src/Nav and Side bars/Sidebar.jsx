@@ -5,7 +5,7 @@ import NavButton from './NavButton';
 import { AnimatePresence, motion } from 'motion/react';
 
 
-let buttons = ["Home", "Settings", "Update Preferences", "Manage Account"];
+let buttons = ["Home", "Settings", "Update Preferences", "Swipe"];
 
 
 const Sidebar = () => {

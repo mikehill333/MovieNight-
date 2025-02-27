@@ -72,6 +72,8 @@ const Questions = () => {
 
   // API call for age ratings for country (letters in order)
   const ageRatings = ["U", "PG", "12", "15", "18"];
+
+  
   const [rating, setRating] = React.useState([0, ageRatings.length]);
   const [years, setYears] = React.useState([1900, 2025]);
 
@@ -90,10 +92,10 @@ const Questions = () => {
     const updatedResponses = [...responses];
     updatedResponses[index] = newValue;
     if (questionData[index][0] === "Decade") {
-      setYears(value); // This works for slider values as well
+      setYears(newValue); // This works for slider values as well
     }
     if (questionData[index][0] === "Age Rating") {
-      setRating(value); // This works for slider values as well
+      setRating(newValue); // This works for slider values as well
     }
     setResponses(updatedResponses);
   };
@@ -122,7 +124,7 @@ const Questions = () => {
 
   return (
     <form onSubmit={handleSubmit}>
-      <div className='items-center absolute top-60 ' >
+      <div className='items-center justify-center mt-20 h-screen ' >
 
 
         <Card variant="outlined" sx={{ maxWidth: 750 }} className='mb-10'>
