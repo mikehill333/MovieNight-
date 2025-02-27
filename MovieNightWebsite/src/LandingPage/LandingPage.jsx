@@ -1,6 +1,8 @@
 import React from 'react'
 import Navbar from '../Nav and Side bars/navbar'
-import { Link } from 'react-router-dom'; 
+import { Link } from 'react-router-dom';
+import { useState, useEffect } from "react";
+import axios from "axios"; 
 
 const LandingPage = () => {
   return (
