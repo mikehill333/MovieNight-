@@ -1,3 +1,11 @@
+'''
+Functions that handle the calling of TMDB
+Last Edited: 05/03/2025
+Author: Fergus Young
+'''
+
+
+
 import requests, json, datetime
 
 
@@ -235,10 +243,11 @@ def getCastByID(id):
     return response["cast"]
 
 
-print(get_movies({"genres":["Comedy"],
-                "adult":"False", 
-                "runtime": "1-2", 
-                "release_date_range": ["Null", 2025], 
-                "certification": {"country" : "GB", "rating": "PG"}}))
-# print(getWatchProviderByID(1241982))
-# print(getCastByID(1241982))
+if "__name__" == "__main__":
+    print(get_movies({"genres":["Comedy"],
+                    "adult":"False", 
+                    "runtime": "1-2", 
+                    "release_date_range": ["Null", 2025], 
+                    "certification": {"country" : "GB", "rating": "PG"}}))
+    # print(getWatchProviderByID(1241982))
+    # print(getCastByID(1241982))
