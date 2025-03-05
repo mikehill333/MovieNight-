@@ -68,12 +68,12 @@ def get_movies(answer_dict):
     RETURNS:
         response_dict["results"]:  a dictionary representation of a json object of movies, which contains only the needed keys
     '''
+    
     #default filters
     filters = {
         "page": 1,
         "language": "en-US",
     }
-    
 
 
     #checks to see if a key exists in dictionary, then assigns the value to the filter dictionary
@@ -97,16 +97,30 @@ def get_movies(answer_dict):
         filters["include_adult"] = answer_dict["adult"]
 
     if "release_date_range" in answer_dict.keys():
-        if answer_dict["release_date_range"][0] != "1900":
+        #if date is 1900 (the minimum the user can select) no lower bound is set
+        if answer_dict["release_date_range"][0] != 1900:
+            #sets to start of year
             filters["release_date.gte"] = f"{answer_dict["release_date_range"][0]}-01-01"
+        #checks to see if the year is the current year
         if str(answer_dict["release_date_range"][1]) == datetime.datetime.now().strftime("%Y"):
+            #sets it to current date to ensure all films have been released
             filters["release_date.lte"] = datetime.datetime.now().strftime("%Y-%m-%d")
         else:
+            #sets it to the end of the year selected
             filters["release_date.lte"] = f"{answer_dict["release_date_range"][1]}-12-31"
 
     if "certification" in answer_dict.keys():
-        filters["certification_country"] = answer_dict["certification"]["country"]
-        filters["certification"] = answer_dict["certification"]["rating"]
+        if "country" in answer_dict["certification"].keys():
+            filters["certification_country"] = answer_dict["certification"]["country"]
+        else:
+            filters["certification_country"] = "GB" 
+            #default value, if country and certification don't match then no certification filters are applied
+        if "rating" in answer_dict["certification"].keys():
+            filters["certification"] = answer_dict["certification"]["rating"]
+        if "lb" in answer_dict["certification"].keys():
+            filters["certification.gte"] = answer_dict["certification"]["lb"]
+        if "ub" in answer_dict["certification"].keys():
+            filters["certification.lte"] = answer_dict["certification"]["ub"]
 
 
     urlType = "discover/movie?"
@@ -242,12 +256,12 @@ def getCastByID(id):
         filterResponse(cast_member, keys_to_keep)
     return response["cast"]
 
-
-if "__name__" == "__main__":
+#testing purposes
+if __name__ == "__main__":
     print(get_movies({"genres":["Comedy"],
                     "adult":"False", 
                     "runtime": "1-2", 
-                    "release_date_range": ["Null", 2025], 
-                    "certification": {"country" : "GB", "rating": "PG"}}))
+                    "release_date_range": [1900, 2025], 
+                    "certification": {"country" : "GB", "lb" : "PG", "ub": "15"}}))
     # print(getWatchProviderByID(1241982))
     # print(getCastByID(1241982))
