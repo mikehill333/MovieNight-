@@ -1,7 +1,9 @@
 from flask import Flask, request, jsonify
+from hashlib import sha256
 import sqlite3
 
-app = Flask(__name__)
+web = Flask(__name__)
+h = sha256()
 
 # Initialize SQLite database
 def init_db():
@@ -16,7 +18,7 @@ def init_db():
 init_db()
 
 # Register 
-@app.route('/register', methods=['POST'])
+@web.route('/register', methods=['POST'])
 def register():
     data = request.json
     username = data.get("username")
@@ -35,7 +37,7 @@ def register():
         return jsonify({"error": "Username already exists"})
 
 # Login 
-@app.route('/login', methods=['POST'])
+@web.route('/login', methods=['POST'])
 def login():
     data = request.json
     username = data.get("username")
@@ -52,4 +54,4 @@ def login():
         return jsonify({"error": "Invalid username or password"})
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    web.run(debug=True)
