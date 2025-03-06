@@ -3,9 +3,6 @@ Functions that handle the calling of TMDB
 Last Edited: 05/03/2025
 Author: Fergus Young
 '''
-
-
-
 import requests, json, datetime
 
 
