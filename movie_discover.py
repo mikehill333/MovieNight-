@@ -1,9 +1,9 @@
 '''
 Functions that handle the calling of TMDB
-Last Edited: 05/03/2025
+Last Edited: 13/03/2025
 Author: Fergus Young
 '''
-import requests, json, datetime
+import requests, json, datetime, random
 
 
 #genre to genre id conversion
@@ -122,7 +122,19 @@ def get_movies(answer_dict):
 
     urlType = "discover/movie?"
 
-    response_dict = apiCall(urlType, filters)
+    #only selects from top 20 pages max to ensure good films selected (this is 400 films so still broad enough)
+    random_max = 20
+    #returns first page if no full page
+    while random_max >= 1:
+        #randomly selects a page
+        filters["page"] = random.randint(1, random_max)
+        response_dict = apiCall(urlType, filters)
+        #full page of responses
+        if len(response_dict["results"]) >= 20:
+            break
+        #if not full page, makes sure next page selected is lower index
+        random_max = filters["page"] - 1
+
 
     #list of keys that need returning
     keys_to_keep = ("backdrop_path", "id", "title", "overview", "poster_path", "release_date", "genre_ids")
@@ -253,12 +265,35 @@ def getCastByID(id):
         filterResponse(cast_member, keys_to_keep)
     return response["cast"]
 
+def getCeritficationByCountry(country):
+    '''
+    Returns an array of Certification Ratings in order for a specified country
+
+    PARAMETERS:
+        country: the country ID for the certifications
+
+    RETURNS:
+        output_array: An array of Certification Strings in order, empty array if error (i.e. incorrect country code)
+    '''
+    urlType = f"certification/movie/list"
+    response = apiCall(urlType, {})
+    if "certifications" in response.keys():
+        if country in response["certifications"].keys():
+            output_array = [item["certification"] for item in sorted(response["certifications"][country], key=lambda x: x["order"])]
+            return output_array
+
+    return []
+
+
+
 #testing purposes
 if __name__ == "__main__":
-    print(get_movies({"genres":["Comedy"],
-                    "adult":"False", 
-                    "runtime": "1-2", 
-                    "release_date_range": [1900, 2025], 
-                    "certification": {"country" : "GB", "lb" : "PG", "ub": "15"}}))
+    # print(get_movies({"genres":["Comedy"],
+    #                 "adult":"False", 
+    #                 "runtime": "1-2", 
+    #                 "release_date_range": [1900, 2025], 
+    #                 "certification": {"country" : "GB", "lb" : "PG", "ub": "15"}}))
+    # print(get_movies({"release_date_range": [1900, 1880]}))
     # print(getWatchProviderByID(1241982))
     # print(getCastByID(1241982))
+    print(getCeritficationByCountry("GB"))
