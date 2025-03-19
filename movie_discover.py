@@ -1,6 +1,6 @@
 '''
 Functions that handle the calling of TMDB
-Last Edited: 13/03/2025
+Last Edited: 19/03/2025
 Author: Fergus Young
 '''
 import requests, json, datetime, random
@@ -59,9 +59,15 @@ def get_movies(answer_dict):
         answer_dict: a dictionary of answers
             POSSIBLE KEYS:
                 "genres": Array of genre strings,
-                "runtime",
-                "adult",
-                "release_date_range": Array of release date, [0] = start, [1] = end, [0] = "Null" for no lower bound, [1] = current year for no upper bound (upper bound is today, so all films have been released)
+                "runtime", String Value of hour range (e.g. '1-2')
+                "adult", Bool (can be string or just bool)
+                "release_date_range": Array of release date, [0] = start, [1] = end, [0] = "1900" for no lower bound, [1] = current year for no upper bound (upper bound is today, so all films have been released)
+                "certification" : Dictionary of form:
+                    "country": "Country code that certification is linked to, defaults to GB"
+                    "rating": "Singular rating, not used in conjuction with lb and ub"
+                    "lb": "Lower bound for rating, not used in conjunction with rating"
+                    "ub": "Upper bound for rating, not used in conjunction with rating"
+                "country_of_origin" : Country code as a string 
     RETURNS:
         response_dict["results"]:  a dictionary representation of a json object of movies, which contains only the needed keys
     '''
@@ -118,6 +124,9 @@ def get_movies(answer_dict):
             filters["certification.gte"] = answer_dict["certification"]["lb"]
         if "ub" in answer_dict["certification"].keys():
             filters["certification.lte"] = answer_dict["certification"]["ub"]
+
+    if "country_of_origin" in answer_dict.keys():
+        filters["with_origin_country"] = answer_dict["country_of_origin"]
 
 
     urlType = "discover/movie?"
