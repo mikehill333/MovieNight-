@@ -59,7 +59,7 @@ def get_movies(answer_dict):
         answer_dict: a dictionary of answers
             POSSIBLE KEYS:
                 "genres": Array of genre strings,
-                "runtime", String Value of hour range (e.g. '1-2')
+                "runtime", Array of runtime in mins, [0] = lower bound, [1] = upper bound, [1] >= 240 for no upper bound
                 "adult", Bool (can be string or just bool)
                 "release_date_range": Array of release date, [0] = start, [1] = end, [0] = "1900" for no lower bound, [1] = current year for no upper bound (upper bound is today, so all films have been released)
                 "certification" : Dictionary of form:
@@ -87,14 +87,9 @@ def get_movies(answer_dict):
         filters["with_genres"] = "|".join([str(genre_str_to_id[genre_str]) for genre_str in answer_dict["genres"]])
 
     if "runtime" in answer_dict.keys():
-        #converts runtime range to lte and gte paramters
-        if answer_dict["runtime"] == "0-1":
-            filters["with_runtime.lte"] = 60
-        elif answer_dict["runtime"] == "1-2":
-            filters["with_runtime.gte"] = 60
-            filters["with_runtime.lte"] = 120
-        elif answer_dict["runtime"] == "2+":
-            filters["with_runtime.gte"] = 120
+        filters["with_runtime.gte"] = answer_dict["runtime"][0]
+        if answer_dict["runtime"][1] < 240:
+            filters["with_runtime.lte"] = answer_dict["runtime"][1]
 
     if "adult" in answer_dict.keys(): 
         filters["include_adult"] = answer_dict["adult"]
